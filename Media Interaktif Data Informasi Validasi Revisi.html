@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pembelajaran Informatika - Data, Informasi, dan Validasinya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#10051f,#260642,#160326);color:#fff;font-size:16px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:350px;height:350px;filter:blur(130px);z-index:-1;opacity:.4}
+body:before{background:#a000ff;top:-100px;left:-100px}body:after{background:#ff00a8;bottom:-100px;right:-100px}
+button{cursor:pointer;transition:.25s;font-size:16px}button:hover{transform:translateY(-2px);box-shadow:0 0 20px #ff28b8}
+#cover{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px}
+.cover-card{max-width:850px;width:100%;text-align:center;padding:55px 30px;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 40px rgba(190,0,255,.35);backdrop-filter:blur(15px);animation:muncul .8s ease}
+.cover-label{display:inline-block;padding:11px 25px;background:linear-gradient(90deg,#8500ff,#ff19a9);border-radius:30px;margin-bottom:25px;letter-spacing:2px}
+.cover-card h1{font-size:clamp(40px,7vw,68px);font-weight:900;background:linear-gradient(90deg,#c77dff,#ff55c8,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;margin-bottom:12px}
+.cover-card h2{color:#ff8bdf;font-size:24px;margin-bottom:15px}
+.cover-desc{line-height:1.8;color:#e6d4f5;margin-bottom:25px}
+.identity{display:inline-block;text-align:left;width:min(100%,430px);padding:20px 30px;background:rgba(157,0,255,.15);border:1px solid rgba(255,40,184,.5);border-radius:18px;margin-bottom:30px;line-height:2}
+.identity strong{color:#ff8cdb}.start-btn,.btn-action{background:linear-gradient(90deg,#8500ff,#ff19a9);color:#fff;padding:13px 22px;border:0;border-radius:10px;font-weight:bold}.start-btn{padding:16px 40px;border-radius:50px}
+.cover-footer{margin-top:30px;color:#cbb4db}
+#app{display:none}header{padding:30px 20px;text-align:center;background:linear-gradient(120deg,#6500bd,#c0009d,#6d00bd);box-shadow:0 5px 30px rgba(255,0,200,.3)}
+header h1{font-size:32px}header p{margin-top:8px;color:#ffe0fa}
+.container{max-width:1250px;margin:30px auto;padding:0 20px;display:flex;gap:22px}
+nav{flex:1;min-width:230px;height:fit-content;padding:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:20px}
+nav h3{color:#ff76d6;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #7930a9}
+.nav-btn,.home-btn{width:100%;display:block;text-align:left;padding:13px;margin-bottom:10px;color:#fff;background:rgba(255,255,255,.06);border:1px solid transparent;border-radius:10px}
+.nav-btn.active,.nav-btn:hover{background:linear-gradient(90deg,#8500ff,#ed19b4)}.home-btn{margin-top:10px;border:1px solid #ff28b8;background:rgba(255,40,184,.15)}
+main{flex:3;min-width:0;min-height:520px;padding:35px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:20px}
+.content-section{display:none}.content-section.active{display:block;animation:muncul .4s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+h2{color:#ff78d8;font-size:24px;margin-bottom:20px}h4{color:#ff9ce4;font-size:18px;margin-bottom:12px}
+p{font-size:16px;line-height:1.8;color:#e8dcef;margin-bottom:15px}ul,ol{padding-left:25px;line-height:2;font-size:16px;margin-bottom:12px}
+.highlight-box{background:linear-gradient(120deg,rgba(157,0,255,.2),rgba(255,40,184,.12));border-left:4px solid #ff28b8;padding:20px;margin:20px 0;border-radius:0 15px 15px 0;line-height:1.8}
+.highlight-box strong{color:#ff8cdb}.interactive-tool{padding:22px;margin-top:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,40,184,.3);border-radius:15px}
+.example-code{display:block;padding:12px 15px;margin:10px 0;background:#120923;border:1px solid #7434a1;border-radius:9px;color:#ffd8f5;overflow-wrap:anywhere;font-family:Consolas,monospace}
+.diagram{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:18px 0}
+.diagram span{padding:12px 15px;text-align:center;border-radius:10px;background:rgba(132,0,255,.25);border:1px solid #c65bff;min-width:130px}
+.diagram b{color:#ff8cdb;font-size:22px}.caption{font-size:14px;color:#cbb4db;text-align:center}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid rgba(255,255,255,.25);padding:10px;text-align:left;vertical-align:top}th{background:rgba(157,0,255,.3);color:#ffd8f5}
+label{display:block;padding:12px;margin:8px 0;background:rgba(255,255,255,.05);border-radius:8px;cursor:pointer;line-height:1.6}
+label:hover{background:rgba(255,40,184,.15)}input[type=radio]{accent-color:#ff28b8;margin-right:8px}
+.progress{height:8px;background:rgba(255,255,255,.15);border-radius:20px;margin:20px 0;overflow:hidden}.progress-bar{height:100%;width:12.5%;background:linear-gradient(90deg,#8500ff,#ff19a9);transition:.4s}
+#hasil-kuis{display:none;text-align:center;margin-top:20px}.navigation-bottom{display:flex;justify-content:space-between;gap:10px;margin-top:35px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+footer{padding:25px;text-align:center;color:#cbb4db;background:rgba(0,0,0,.25);margin-top:30px;font-size:16px}
+@media(max-width:800px){.container{flex-direction:column}nav{width:100%;min-width:0}main{padding:22px}.nav-btn{display:inline-block;width:auto;margin:4px}.navigation-bottom{flex-wrap:wrap}.diagram span{min-width:115px}}
+</style>
+</head>
+<body>
+<section id="cover"><div class="cover-card">
+<div class="cover-label">MEDIA PEMBELAJARAN INTERAKTIF</div>
+<h1>INFORMATIKA</h1><h2>DATA, INFORMASI, DAN VALIDASINYA</h2>
+<p class="cover-desc">Selamat Datang di Media Pembelajaran Interaktif<br>Mari belajar, memahami, dan menjelajahi dunia digital!</p>
+<div class="identity"><p><strong>Nama:</strong> Ulfatul Izzah</p><p><strong>NIM:</strong> 250212082</p><p><strong>Materi Kelas:</strong> X (Sepuluh)</p><p><strong>Mata Pelajaran:</strong> Informatika</p></div><br>
+<button class="start-btn" onclick="mulaiBelajar()">🚀 MULAI BELAJAR</button>
+<div class="cover-footer">BAB 1 • INFORMATIKA • PEMBELAJARAN DIGITAL</div>
+</div></section>
+
+<div id="app">
+<header><h1>INFORMATIKA</h1><p>Bab 1: Data, Informasi, dan Validasinya</p></header>
+<div class="container">
+<nav><h3>📚 DAFTAR MATERI</h3>
+<button class="nav-btn active" onclick="showSection(0)">🏠 Pendahuluan</button>
+<button class="nav-btn" onclick="showSection(1)">📖 Data dan Informasi</button>
+<button class="nav-btn" onclick="showSection(2)">🌐 Mesin Pencari</button>
+<button class="nav-btn" onclick="showSection(3)">💻 Web Scraping</button>
+<button class="nav-btn" onclick="showSection(4)">🛡️ Validasi Informasi</button>
+<button class="nav-btn" onclick="showSection(5)">🔐 Keamanan Informasi</button>
+<button class="nav-btn" onclick="showSection(6)">⭐ Kesimpulan</button>
+<button class="nav-btn" onclick="showSection(7)">📝 Kuis Interaktif</button>
+<button class="home-btn" onclick="kembaliAwal()">↩ Halaman Awal</button>
+</nav>
+<main>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<section class="content-section active">
+<h2>🌟 1. Pendahuluan</h2>
+<div class="interactive-tool"><h4>💡 Pertanyaan Pemantik</h4><p>Apakah semua berita yang viral di media sosial pasti benar?</p></div>
+<p>Di era digital, manusia dapat memperoleh informasi melalui berbagai media seperti internet, televisi, buku, dan media sosial. Namun, tidak semua informasi yang beredar dapat dipercaya. Karena itu, kita perlu mampu mencari, mengolah, dan memeriksa informasi sebelum menggunakannya.</p>
+<div class="highlight-box"><strong>Tujuan Pembelajaran:</strong><p>Setelah mempelajari materi ini, peserta didik diharapkan mampu membedakan data dan informasi, menggunakan operator pencarian, memahami pengumpulan data melalui web scraping, menjelaskan pengolahan data, serta memvalidasi informasi dengan membaca lateral dan memperhatikan keamanan informasi.</p></div>
+<div class="highlight-box"><strong>Capaian Pembelajaran:</strong><p>Peserta didik mampu melakukan pencarian informasi secara efektif dengan variabel yang lebih banyak, memilah fakta dan bukan fakta, menerapkan analisis dalam pengambilan data, membaca lateral, serta mengevaluasi validitas data dan sumber datanya.</p></div>
+</section>
+
+<section class="content-section">
+<h2>📖 2. Data dan Informasi</h2>
+<p><strong>Data</strong> adalah kumpulan fakta mentah yang belum diolah. <strong>Informasi</strong> adalah data yang telah diproses sehingga memiliki makna dan dapat digunakan untuk memahami keadaan atau mengambil keputusan.</p>
+<div class="highlight-box"><strong>Contoh data dan informasi:</strong>
+<ul><li>Data nilai empat siswa: 80, 85, 90, dan 75.</li><li>Hasil pengolahan: (80 + 85 + 90 + 75) ÷ 4 = 82,5.</li></ul>
+<p>Angka 82,5 menjadi informasi karena tidak hanya berupa angka, tetapi memiliki makna dalam konteks nilai siswa. Artinya, rata-rata nilai dari empat siswa tersebut adalah 82,5. Informasi ini membantu guru melihat gambaran umum hasil belajar kelompok tersebut.</p></div>
+<h2>🔎 3. Pencarian Informasi</h2>
+<p>Pencarian informasi merupakan kegiatan menemukan data atau pengetahuan yang dibutuhkan melalui berbagai sumber. Pencarian yang baik menggunakan kata kunci yang spesifik, memilih sumber tepercaya, membandingkan hasil, dan memperhatikan tanggal publikasi.</p>
+<div class="interactive-tool"><h4>💡 Contoh kata kunci</h4><span class="example-code">dampak teknologi informasi terhadap pendidikan</span><p>Kata kunci yang jelas membantu mesin pencari menampilkan hasil yang lebih sesuai dengan kebutuhan.</p></div>
+</section>
+
+<section class="content-section">
+<h2>🌐 4. Mesin Pencari</h2>
+<p>Mesin pencari adalah layanan digital yang membantu pengguna menemukan informasi di internet berdasarkan kata kunci tertentu. Contohnya Google, Bing, Yahoo, dan DuckDuckGo.</p>
+<div class="interactive-tool"><h4>🔍 Operator Pencarian</h4>
+<table><tr><th>Operator</th><th>Fungsi</th><th>Contoh penggunaan</th></tr>
+<tr><td><strong>site:</strong></td><td>Mencari informasi pada situs tertentu.</td><td>site:kemdikbud.go.id literasi digital</td></tr>
+<tr><td><strong>filetype:</strong></td><td>Mencari jenis berkas tertentu.</td><td>literasi digital filetype:pdf</td></tr>
+<tr><td><strong>intitle:</strong></td><td>Mencari kata pada judul halaman.</td><td>intitle:keamanan informasi</td></tr>
+<tr><td><strong>inurl:</strong></td><td>Mencari halaman yang alamat URL-nya memuat kata tertentu.</td><td>inurl:artikel literasi digital</td></tr>
+<tr><td><strong>intext:</strong></td><td>Mencari kata tertentu di dalam isi halaman.</td><td>intext:"perlindungan data pribadi"</td></tr></table>
+</div>
+<div class="highlight-box"><strong>Ilustrasi hasil pencarian:</strong><p>Misalnya, ketika mengetik <em>site:kemdikbud.go.id literasi digital</em>, mesin pencari akan memprioritaskan halaman dari situs kemdikbud.go.id yang membahas literasi digital.</p><span class="example-code">Kata kunci → Operator pencarian → Hasil yang lebih terarah</span><p class="caption">Ilustrasi sederhana cara kerja operator pencarian.</p></div>
+</section>
+
+<section class="content-section">
+<h2>💻 5. Web Scraping</h2>
+<p><em>Web scraping</em> (pengambilan data dari web) adalah teknik mengumpulkan data dari halaman situs web secara otomatis menggunakan program komputer. Data yang diperoleh dapat disimpan dan diolah untuk dianalisis.</p>
+<div class="highlight-box"><strong>Manfaat web scraping:</strong><ol><li>Mempercepat pengumpulan data.</li><li>Mengurangi pekerjaan manual.</li><li>Membantu analisis data.</li><li>Mengumpulkan informasi dari banyak halaman.</li></ol></div>
+<div class="interactive-tool"><h4>🚀 Contoh teknologi</h4><p>Pengambilan data dapat dilakukan menggunakan bahasa pemrograman Python dengan pustaka <em>Requests</em> (mengirim permintaan untuk mengambil halaman web) dan <em>BeautifulSoup</em> (membantu membaca serta mengambil bagian tertentu dari struktur HTML halaman).</p></div>
+<h2>📊 6. Pengumpulan dan Pengolahan Data</h2>
+<p>Pengumpulan data adalah proses memperoleh fakta dari berbagai sumber. Setelah dikumpulkan, data diperiksa, dikelompokkan, dan diolah agar lebih terstruktur serta mudah dipahami.</p>
+<div class="highlight-box"><strong>Hubungan web scraping dengan pengolahan data:</strong><p><em>Web scraping</em> merupakan salah satu cara memperoleh data dari situs web. Data hasil pengambilan tersebut belum otomatis menjadi informasi. Data tetap perlu diperiksa kelengkapannya, dibersihkan, dikelompokkan, dianalisis, lalu disajikan agar menghasilkan informasi yang bermakna.</p>
+<div class="diagram"><span>Halaman web</span><b>→</b><span>Web scraping</span><b>→</b><span>Data terkumpul</span><b>→</b><span>Pengolahan</span><b>→</b><span>Informasi</span></div></div>
+<div class="highlight-box"><strong>Tahapan pengolahan data:</strong><ol><li>Mengumpulkan data.</li><li>Memeriksa kelengkapan dan kesesuaian data.</li><li>Mengelompokkan data.</li><li>Mengolah dan menganalisis data.</li><li>Menyajikan hasil dalam bentuk tabel atau grafik.</li></ol></div>
+</section>
+
+<section class="content-section">
+<h2>🛡️ 7. Validasi Informasi</h2>
+<p>Validasi informasi adalah proses memeriksa kebenaran, keakuratan, dan keandalan informasi sebelum digunakan atau disebarluaskan. Proses ini membantu kita menghindari informasi keliru atau menyesatkan.</p>
+<div class="interactive-tool"><h4>📌 Metode CRAAP</h4><p>CRAAP merupakan singkatan dari lima aspek untuk menilai kualitas sumber informasi:</p>
+<table><tr><th>Aspek</th><th>Padanan dan pertanyaan</th></tr>
+<tr><td><em>Currency</em></td><td>Kemutakhiran: kapan informasi diterbitkan atau diperbarui?</td></tr>
+<tr><td><em>Relevance</em></td><td>Relevansi: apakah informasi sesuai dengan topik dan kebutuhan?</td></tr>
+<tr><td><em>Authority</em></td><td>Kewenangan: siapa penulis atau lembaga penerbitnya, dan apakah dapat dipercaya?</td></tr>
+<tr><td><em>Accuracy</em></td><td>Keakuratan: apakah informasi didukung bukti dan dapat diperiksa kebenarannya?</td></tr>
+<tr><td><em>Purpose</em></td><td>Tujuan: untuk apa informasi dibuat, misalnya memberi informasi, mengedukasi, menghibur, atau memengaruhi?</td></tr></table>
+</div>
+<div class="highlight-box"><strong>Contoh penerapan CRAAP:</strong><p>Sebuah artikel tentang keamanan akun diterbitkan oleh lembaga resmi pada tahun ini, mencantumkan penulis dan rujukan, isinya sesuai dengan kebutuhan pembaca, serta bertujuan memberi edukasi. Artikel tersebut menunjukkan ciri sumber yang lebih layak dipercaya. Meski demikian, isi dan bukti yang disajikan tetap perlu diperiksa.</p></div>
+<h2>🧠 8. Membaca Lateral</h2>
+<p>Membaca lateral adalah teknik memeriksa informasi dengan membuka sumber lain di luar halaman yang sedang dibaca. Kita tidak hanya menilai tampilan satu situs, tetapi membandingkan klaimnya dengan sumber independen dan tepercaya.</p>
+<div class="highlight-box"><strong>Diagram alur membaca lateral:</strong>
+<div class="diagram"><span>Temukan klaim</span><b>→</b><span>Buka tab baru</span><b>→</b><span>Periksa sumber lain</span><b>→</b><span>Bandingkan bukti</span><b>→</b><span>Nilai kebenaran</span></div>
+<p class="caption">Alur sederhana untuk memeriksa klaim dari beberapa sumber.</p></div>
+<div class="interactive-tool"><h4>🔎 Pemeriksa fakta</h4><p>Pemeriksa fakta adalah layanan atau tim yang menelusuri klaim, memeriksa bukti, dan menjelaskan apakah suatu informasi sesuai fakta. Contohnya, pembaca dapat membandingkan klaim dengan hasil pemeriksaan dari kanal CekFakta atau TurnBackHoax, lalu membuka sumber rujukan yang dicantumkan.</p><p>Jangan hanya melihat label benar atau salah. Periksa juga bukti, tanggal, konteks, dan sumber yang digunakan.</p></div>
+<div class="highlight-box"><strong>Langkah membaca lateral:</strong><ol><li>Identifikasi klaim yang ditemukan.</li><li>Buka tab baru pada mesin pencari.</li><li>Cari informasi dari sumber lain yang tepercaya.</li><li>Bandingkan bukti dan konteksnya.</li><li>Tentukan apakah klaim dapat dipercaya.</li></ol></div>
+</section>
+
+<section class="content-section">
+<h2>🔐 9. Keamanan Informasi</h2>
+<p>Keamanan informasi adalah upaya menjaga data agar tidak disalahgunakan, dicuri, diubah, atau diakses oleh pihak yang tidak memiliki izin.</p>
+<div class="highlight-box"><strong>Hubungan keamanan informasi dengan validasi:</strong><p>Validasi membantu memastikan informasi yang kita terima benar dan sumbernya dapat dipercaya. Keamanan informasi melindungi data serta akun ketika kita mencari, membuka, dan membagikan informasi. Keduanya saling melengkapi: periksa kebenaran informasi sebelum menyebarkannya, dan lindungi data pribadi saat menggunakan layanan digital.</p></div>
+<div class="highlight-box"><strong>Cara menjaga keamanan informasi:</strong><ul><li>Gunakan kata sandi yang kuat dan berbeda untuk akun penting.</li><li>Jangan membagikan data pribadi sembarangan.</li><li>Hindari tautan atau lampiran yang mencurigakan.</li><li>Jangan memberikan kode OTP kepada orang lain.</li><li>Aktifkan autentikasi dua faktor.</li><li>Gunakan jaringan internet yang aman.</li></ul></div>
+<div class="interactive-tool"><h4>🛡️ Tips Keamanan</h4><button class="btn-action" onclick="alert('Jangan pernah memberikan kata sandi dan kode OTP kepada orang lain. Periksa alamat situs sebelum memasukkan data pribadi.')">Tips Penting</button></div>
+</section>
+
+<section class="content-section">
+<h2>⭐ 10. Kesimpulan</h2>
+<p>Data dan informasi merupakan bagian penting dalam kehidupan digital. Kemampuan mencari, mengumpulkan, mengolah, memvalidasi informasi, serta menjaga keamanan data diperlukan agar kita tidak mudah mempercayai informasi yang salah.</p>
+<div class="highlight-box"><strong>Kesimpulan pembelajaran:</strong><ol><li>Data merupakan fakta mentah, sedangkan informasi memiliki makna setelah diolah.</li><li>Operator mesin pencari membantu menemukan informasi secara lebih terarah.</li><li><em>Web scraping</em> dapat membantu mengumpulkan data dari halaman web.</li><li>Data yang terkumpul perlu diperiksa dan diolah.</li><li>Metode CRAAP dan membaca lateral membantu memeriksa kualitas informasi.</li><li>Keamanan informasi menjaga data pribadi dan akun dari penyalahgunaan.</li></ol></div>
+<div class="interactive-tool"><h4>🎉 Selamat!</h4><p>Kamu sudah menyelesaikan materi pembelajaran Bab 1. Selanjutnya, kerjakan kuis untuk menguji pemahamanmu.</p><button class="btn-action" onclick="showSection(7)">Mulai Kuis →</button></div>
+</section>
+
+<section class="content-section">
+<h2>📝 Kuis Evaluasi Bab 1</h2>
+<p>Jawablah 11 pertanyaan berikut untuk menguji pemahamanmu. Pilih satu jawaban yang paling tepat pada setiap soal.</p>
+<div id="questions"></div>
+<button class="btn-action" style="width:100%;padding:16px" onclick="cekKuis()">✨ PERIKSA JAWABAN</button>
+<div id="hasil-kuis" class="highlight-box"><h2 id="skor-teks"></h2><p id="evaluasi-teks"></p><button class="btn-action" onclick="ulangiKuis()">Ulangi Kuis</button></div>
+</section>
+
+<div class="navigation-bottom"><button class="btn-action" onclick="sebelumnya()">← Sebelumnya</button><button class="btn-action" onclick="berikutnya()">Selanjutnya →</button></div>
+</main></div>
+<footer><p>✦ Informatika SMA/MA Kelas X ✦</p><p>Disusun oleh: Ulfatul Izzah | 250212082</p></footer>
+</div>
+
+<script>
+function mulaiBelajar(){document.getElementById("cover").style.display="none";document.getElementById("app").style.display="block";showSection(0);window.scrollTo(0,0)}
+function kembaliAwal(){document.getElementById("app").style.display="none";document.getElementById("cover").style.display="flex";window.scrollTo(0,0)}
+let halaman=0;
+function showSection(index){
+ const sections=document.querySelectorAll(".content-section");
+ const buttons=document.querySelectorAll(".nav-btn");
+ if(index<0||index>=sections.length)return;
+ halaman=index;
+ sections.forEach((section,i)=>section.classList.toggle("active",i===index));
+ buttons.forEach((button,i)=>button.classList.toggle("active",i===index));
+ document.getElementById("progressBar").style.width=((index+1)/sections.length*100)+"%";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function sebelumnya(){if(halaman>0)showSection(halaman-1)}
+function berikutnya(){const total=document.querySelectorAll(".content-section").length;if(halaman<total-1)showSection(halaman+1)}
+const soal=[
+{t:"Apa yang dimaksud dengan data?",o:["Fakta mentah yang belum diolah","Informasi yang sudah dianalisis","Kesimpulan akhir"],j:0},
+{t:"Apa yang dimaksud dengan informasi?",o:["Kumpulan angka saja","Data yang telah diolah dan memiliki makna","Data yang tidak berguna"],j:1},
+{t:"Apa fungsi mesin pencari?",o:["Menghapus data","Menemukan informasi di internet","Membuat perangkat keras"],j:1},
+{t:"Operator filetype: digunakan untuk apa?",o:["Mencari jenis file tertentu","Menghapus website","Mengubah kata sandi"],j:0},
+{t:"Apa fungsi operator inurl:?",o:["Mencari kata pada isi paragraf","Mencari halaman dengan kata tertentu pada alamat URL","Mencari gambar saja"],j:1},
+{t:"Apa pengertian web scraping?",o:["Mengedit foto","Mengumpulkan data website secara otomatis","Membuat desain poster"],j:1},
+{t:"Pustaka Python yang dapat membantu mengambil halaman web adalah?",o:["Requests","PowerPoint","Photoshop"],j:0},
+{t:"Apa tujuan validasi informasi?",o:["Membuat berita viral","Memeriksa kebenaran dan keandalan informasi","Menyebarkan informasi tanpa pemeriksaan"],j:1},
+{t:"Apa yang dimaksud membaca lateral?",o:["Membaca satu situs saja","Membandingkan informasi dari berbagai sumber","Membaca judul saja"],j:1},
+{t:"Apa arti Authority dalam metode CRAAP?",o:["Kewenangan atau kredibilitas sumber","Tanggal penerbitan","Tujuan informasi"],j:0},
+{t:"Seseorang menerima pesan berantai bahwa sebuah minuman dapat menyembuhkan semua penyakit. Apa tindakan paling tepat sebelum membagikannya?",o:["Langsung meneruskan karena banyak yang membagikan","Memeriksa klaim melalui sumber kesehatan tepercaya dan membandingkan hasil pemeriksaan fakta","Mempercayai pesan karena menggunakan gambar yang meyakinkan"],j:1}
+];
+function tampilkanSoal(){
+ const container=document.getElementById("questions");container.innerHTML="";
+ soal.forEach((item,i)=>{
+  let html=`<div class="interactive-tool"><h4>${i+1}. ${item.t}</h4>`;
+  item.o.forEach((opsi,j)=>{html+=`<label><input type="radio" name="q${i}" value="${j}">${opsi}</label>`});
+  html+="</div>";container.insertAdjacentHTML("beforeend",html);
+ });
+}
+function cekKuis(){
+ let skor=0;
+ for(let i=0;i<soal.length;i++){
+  const jawaban=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!jawaban){alert("Silakan jawab semua 11 pertanyaan terlebih dahulu!");return}
+  if(Number(jawaban.value)===soal[i].j)skor++;
+ }
+ const nilai=Math.round(skor/soal.length*100);
+ document.getElementById("hasil-kuis").style.display="block";
+ document.getElementById("skor-teks").innerText="Nilai Kamu: "+nilai+" ("+skor+"/"+soal.length+" benar)";
+ let pesan=skor===soal.length?"🏆 Sempurna! Kamu sangat memahami materi!":skor>=9?"🎉 Hebat! Pemahamanmu sudah sangat baik!":skor>=7?"👍 Bagus! Terus tingkatkan belajarmu!":"📚 Yuk, pelajari kembali materi dan coba lagi!";
+ document.getElementById("evaluasi-teks").innerText=pesan;
+ document.getElementById("hasil-kuis").scrollIntoView({behavior:"smooth"});
+}
+function ulangiKuis(){
+ document.querySelectorAll('#questions input[type="radio"]').forEach(input=>input.checked=false);
+ document.getElementById("hasil-kuis").style.display="none";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+tampilkanSoal();
+</script>
+</body>
+</html>
